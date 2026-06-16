@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: victorious-leavitt-cefe87159b-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: victorious-leavitt-cefe87159b
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

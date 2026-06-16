@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: victorious-leavitt-cefe87159b-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-1977c2-coll-3eb55f2810d34330b7045abc4fc30f17/ # e.g. /infallible-naveen-... victorious-leavitt-cefe87159b/
+  scaleTargetRef:
+    name: victorious-leavitt-cefe87159b-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: victorious-leavitt-cefe87159b-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
